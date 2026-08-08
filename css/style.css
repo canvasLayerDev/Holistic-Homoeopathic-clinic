@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Dr. Gyandas G. Wadhwani - Holistic Homoeopathic Clinic & Research Center
+   Main Stylesheet
+   ========================================================================== */
+
+:root {
+  --color-dr-dark: #072b1c;
+  --color-dr-dark-light: #0d3b27;
+  --color-dr-green: #138b4d;
+  --color-dr-green-hover: #0e6b3b;
+  --color-dr-accent: #20c997;
+  --color-dr-gold: #d4af37;
+  --color-dr-light: #f4f9f6;
+  --color-dr-gray: #e5ede8;
+  --color-text-main: #1f2937;
+  --color-text-muted: #4b5563;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Merriweather', Georgia, Cambria, 'Times New Roman', serif;
+
+  --shadow-sm: 0 2px 4px rgba(7, 43, 28, 0.05);
+  --shadow-md: 0 6px 18px rgba(7, 43, 28, 0.08);
+  --shadow-lg: 0 12px 28px rgba(7, 43, 28, 0.12);
+  --shadow-xl: 0 20px 40px rgba(7, 43, 28, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dr-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a3c4b2;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dr-green);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+  background: rgba(7, 43, 28, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Background Gradients & Patterns */
+.hero-bg {
+  background: linear-gradient(135deg, rgba(244, 249, 246, 1) 0%, rgba(225, 240, 232, 1) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAGMJgG9wd12kGpdUhqjVzj0-ur9afbipZ5Sf2QRfzTau2sI1KtugP6r2WLwWx8HjKPPSBE5cR7eT5xco4lI_aFMw0kQl8rQEivVPrbliDkwnk56WUn9J5wmg3WS-CVFmdj8sVbOZBwskzKBtKdtTmi5mRiXIOrewbH4tSKnN9EpbNZXkMrrGpToifHeIZc_6o3FYLGCPy9gKjJqCk1NsR-f6Dx_4ZZZf2PMC3nk5ju29porULqCuwT);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.quote-bg {
+  background-color: var(--color-dr-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBShpuHhkoZuedoD8OJcgSOzXAXYsiolOBVb4mNLH-2_KpomcHOT6NH9kvB4n6CgbC9FsK0l70gKeAY-mvuIXc1Z9CSSdJBmE0kcVJph035TmsHAaxl2Eu0C_b443s4wGBkx9x9EV_1pQ8DKjqCuZaL7u-eyufJVYyhht4M8kGA4qlEdMh-ISNFmgy797CunJerGDDRjVIeJKXsw_vDqiLfxIocAoy7S-xqyIiuREivaNhSOIkis6oB);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Custom Clip Paths & Badges */
+.doctor-hero-img {
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  border-bottom-left-radius: 4rem;
+  transition: transform 0.5s ease;
+}
+
+.doctor-hero-img:hover {
+  transform: scale(1.02);
+}
+
+/* Stat card animations & hover */
+.stat-card {
+  transition: var(--transition-normal);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.stat-icon {
+  transition: var(--transition-fast);
+}
+
+/* Service card hover effects */
+.service-card {
+  transition: var(--transition-normal);
+  border: 1px solid #e5ede8;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-dr-green);
+}
+
+.service-card .icon-box {
+  transition: var(--transition-normal);
+}
+
+.service-card:hover .icon-box {
+  background-color: var(--color-dr-dark);
+  color: var(--color-dr-accent);
+}
+
+/* Tab active indicators */
+.tab-btn.active {
+  background-color: var(--color-dr-green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(19, 139, 77, 0.3);
+}
+
+/* Modal Animations */
+.modal-overlay {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-content {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.modal-overlay.hidden .modal-content {
+  transform: scale(0.9) translateY(20px);
+}
+
+/* Toast Notifications */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 280px;
+  max-width: 400px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-dr-dark);
+  color: white;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  items-center: center;
+  gap: 12px;
+  animation: toastSlideIn 0.3s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast.toast-success {
+  border-left: 4px solid var(--color-dr-green);
+}
+
+.toast.toast-info {
+  border-left: 4px solid #3b82f6;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Pulse animation for CTA & Live indicators */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(19, 139, 77, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(19, 139, 77, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(19, 139, 77, 0);
+  }
+}
+
+.pulse-button {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Interactive Badge Tag */
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-green {
+  background-color: rgba(19, 139, 77, 0.12);
+  color: var(--color-dr-green);
+}
+
+.badge-gold {
+  background-color: rgba(212, 175, 55, 0.15);
+  color: #947208;
+}
